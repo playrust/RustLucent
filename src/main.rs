@@ -111,11 +111,11 @@ fn main() {
         let mut class: WNDCLASSW = mem::zeroed();
         class.lpfnWndProc = Some(handle);
         class.hInstance = instance;
-        class.lpszClassName = w!("TaskbarGlass");
+        class.lpszClassName = w!("RustLucent");
         RegisterClassW(&class);
 
         // A hidden window that receives the timer and tray clicks.
-        let window = CreateWindowExW(0, class.lpszClassName, w!("Taskbar Glass"), 0, 0, 0, 0, 0,
+        let window = CreateWindowExW(0, class.lpszClassName, w!("RustLucent"), 0, 0, 0, 0, 0,
             ptr::null_mut(), ptr::null_mut(), instance, ptr::null());
         tray_icon(window, NIM_ADD);
         SetTimer(window, 1, 100, None);
